@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, configuration and setting information.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique Firebase UID of the student." },
+        "fullName": { "type": "string", "description": "The user's full name." },
+        "username": { "type": "string", "description": "The unique username of the user." },
+        "email": { "type": "string", "description": "The email address of the user." },
+        "profilePicture": { "type": "string", "description": "Avatar placeholder or photo dynamic representation." },
+        "bio": { "type": "string", "description": "A short bio of the student." },
+        "collegeName": { "type": "string", "description": "The user's education institution." },
+        "course": { "type": "string", "description": "Undergrad, Major or focus study track." },
+        "skills": { "type": "string", "description": "Skills the user possesses." },
+        "interests": { "type": "string", "description": "Study interests." },
+        "emailNotifications": { "type": "boolean", "description": "Toggle for email notifications." },
+        "timerSound": { "type": "boolean", "description": "Toggle for Pomodoro end alarms." },
+        "profileVisibility": { "type": "string", "description": "Public or Private visibility of the profile." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when account was registered." }
+      },
+      "required": ["userId", "fullName", "username", "email", "createdAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "A specific learning space to hold sessions, share notes and study with folks.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "The unique container ID of the room." },
+        "roomName": { "type": "string", "description": "Human displays name of the room." },
+        "description": { "type": "string", "description": "Outline purpose of the study space." },
+        "subject": { "type": "string", "description": "The study focus category." },
+        "visibility": { "type": "string", "description": "Whether anyone can join (public or private)." },
+        "maxParticipants": { "type": "number", "description": "Cap on member occupancy." },
+        "creatorId": { "type": "string", "description": "Creator UID." },
+        "participantCount": { "type": "number", "description": "Currently cached number of members." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the room was created." }
+      },
+      "required": ["roomId", "roomName", "subject", "visibility", "maxParticipants", "creatorId", "participantCount", "createdAt"]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Explicit connection document indicating a student is part of a room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the student." },
+        "fullName": { "type": "string", "description": "Full name of the student member." },
+        "username": { "type": "string", "description": "Username of the member." },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "When the member joined." }
+      },
+      "required": ["userId", "fullName", "username", "joinedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "A completed focus block session logged into history.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "description": "session entry ID." },
+        "userId": { "type": "string", "description": "Student UID who focused." },
+        "roomId": { "type": "string", "description": "Optional Room UID if completed inside a room." },
+        "roomName": { "type": "string", "description": "Cached names of the room for dashboard." },
+        "duration": { "type": "number", "description": "Length in seconds of focus block." },
+        "subject": { "type": "string", "description": "Focused context or topic." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When focus session was completed." }
+      },
+      "required": ["sessionId", "userId", "duration", "subject", "createdAt"]
+    },
+    "StudyGoal": {
+      "title": "StudyGoal",
+      "description": "An indicator target that a student tracks progress towards.",
+      "type": "object",
+      "properties": {
+        "goalId": { "type": "string", "description": "ID of the study target." },
+        "userId": { "type": "string", "description": "Owner student UID." },
+        "title": { "type": "string", "description": "Custom label target description." },
+        "targetHours": { "type": "number", "description": "Number of hours to study." },
+        "currentHours": { "type": "number", "description": "Number of completed focus hours." },
+        "type": { "type": "string", "description": "Time-bracket type: daily, weekly, or monthly." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When goal was specified." }
+      },
+      "required": ["goalId", "userId", "title", "targetHours", "currentHours", "type", "createdAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A collaborative room-specific text document supporting basic formatting.",
+      "type": "object",
+      "properties": {
+        "noteId": { "type": "string", "description": "The unique note resource ID." },
+        "roomId": { "type": "string", "description": "Room scope this note belongs to." },
+        "title": { "type": "string", "description": "Heading of notesheet." },
+        "content": { "type": "string", "description": "Detailed text content." },
+        "authorId": { "type": "string", "description": "Author UID." },
+        "authorName": { "type": "string", "description": "Author display name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Note creation date." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last edit timestamp." }
+      },
+      "required": ["noteId", "roomId", "title", "content", "authorId", "authorName", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Unlock status tracking earned credentials.",
+      "type": "object",
+      "properties": {
+        "achievementId": { "type": "string", "description": "Target achievement code (e.g. first_session, streak_3)." },
+        "title": { "type": "string", "description": "Achievement display title." },
+        "description": { "type": "string", "description": "Aesthetic explanation of achievement criteria." },
+        "unlockedAt": { "type": "string", "format": "date-time", "description": "When badge was hit." }
+      },
+      "required": ["achievementId", "title", "description", "unlockedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System event delivered to the student.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "description": "Unique notification sequence ID." },
+        "userId": { "type": "string", "description": "The target reader UID." },
+        "title": { "type": "string", "description": "Short heading of the notification." },
+        "message": { "type": "string", "description": "Detailed text payload." },
+        "type": { "type": "string", "description": "Type of category (e.g. goal, achievement, system, room)." },
+        "read": { "type": "boolean", "description": "Read flag status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Delivery timestamp." }
+      },
+      "required": ["notificationId", "userId", "title", "message", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Students profile registration and user preference dashboard setup."
+    },
+    "/rooms/{roomId}": {
+      "schema": "StudyRoom",
+      "description": "Virtual workspace study room spaces entries available."
+    },
+    "/rooms/{roomId}/members/{memberId}": {
+      "schema": "RoomMember",
+      "description": "List of student users joined to this specialized study room."
+    },
+    "/rooms/{roomId}/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Collaborative, simple-markdown-like notes compiled inside the room workspace."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "StudySession",
+      "description": "Aggregated focus clock events logging actual study increments."
+    },
+    "/goals/{goalId}": {
+      "schema": "StudyGoal",
+      "description": "Custom student timer targets tracked with auto-progress updates."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": "Achievement",
+      "description": "Acquired student credentials rewards earned purely dynamically."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Action alerts or system updates targeting specific student profile UIDs."
+    }
+  }
+}

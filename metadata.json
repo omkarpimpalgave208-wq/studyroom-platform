@@ -1,0 +1,6 @@
+{
+  "name": "StudyRoom",
+  "description": "A collaborative virtual study platform where students create study rooms, manage goals, take formatted notes, and track real-time focus analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
